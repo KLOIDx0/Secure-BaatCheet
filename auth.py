@@ -3,6 +3,8 @@ import hashlib
 import secrets
 from pathlib import Path
 
+PBKDF2_ITERATIONS = 600_000
+
 CRED_FILE = Path("users.txt")
 
 
@@ -12,8 +14,8 @@ def make_salt():
 
 
 def hash_password(password, salt):
-       # Baseline on purpose: fast SHA-256, weak for passwords (fixed in hardening)
-       return hashlib.sha256(salt + password.encode("utf-8")).digest()
+    # Slow on purpose: 600,000 rounds of HMAC-SHA256 per guess
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, PBKDF2_ITERATIONS)
 
 
 def find_user(username):
