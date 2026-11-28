@@ -1,0 +1,42 @@
+python3 -c "
+from crypto_util import encrypt, decrypt
+k = bytes(32)
+b = bytearray(encrypt(k, b'hello'))
+b[-1] ^= 1
+try:
+    decrypt(k, bytes(b))
+    print('BAD: tampered message accepted')
+except ValueError as e:
+    print('tampered message rejected:', e)
+"
+
+============================================
+tampered message rejected: MAC check failed
+============================================
+
+
+==============================================
+
+python3 -c "
+from Crypto.PublicKey import RSA
+from Crypto.Signature import pkcs1_15
+from Crypto.Hash import SHA256
+sk = RSA.import_key(open('server_key.pem').read())
+pk = RSA.import_key(open('server_pub.pem').read())
+B = (12345).to_bytes(256, 'big')
+sig = pkcs1_15.new(sk).sign(SHA256.new(B))
+pkcs1_15.new(pk).verify(SHA256.new(B), sig)
+print('valid signature: accepted')
+B2 = (99999).to_bytes(256, 'big')
+try:
+    pkcs1_15.new(pk).verify(SHA256.new(B2), sig)
+    print('BAD: swapped value accepted')
+except ValueError:
+    print('swapped value: rejected')
+"
+
+
+==========================
+valid signature: accepted
+swapped value: rejected
+==========================

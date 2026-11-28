@@ -19,7 +19,7 @@ Benchmark relevant options:
 * Hash-Mode 1420 (sha256($salt.$pass))
 --------------------------------------
 
-Speed.#01........: 41426.7 kH/s (95.37ms) @ Accel:1024 Loops:1024 Thr:1 Vec:8
+Speed.#01........: 56478.2 kH/s (73.93ms) @ Accel:1024 Loops:1024 Thr:1 Vec:8
 
-Started: Sat Nov 28 12:48:06 2026
-Stopped: Sat Nov 28 12:48:51 2026
+Started: Sat Nov 28 13:26:37 2026
+Stopped: Sat Nov 28 13:26:44 2026
