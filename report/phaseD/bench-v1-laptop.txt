@@ -1,0 +1,25 @@
+hashcat (v7.1.2) starting in benchmark mode
+
+Benchmarking uses hand-optimized kernel code by default.
+You can use it in your cracking session by setting the -O option.
+Note: Using optimized kernel code limits the maximum supported password length.
+To disable the optimized kernel code in benchmark mode, use the -w option.
+
+Initializing bridges. Please be patient...Initialized bridgesInitializing backend runtimes. Please be patient...Initialized backend runtimesInitializing backend devices. Please be patient...Initialized backend devicesOpenCL API (OpenCL 3.0 PoCL 6.0+debian  Linux, None+Asserts, RELOC, SPIR-V, LLVM 18.1.8, SLEEF, DISTRO, POCL_DEBUG) - Platform #1 [The pocl project]
+====================================================================================================================================================
+* Device #01: cpu-haswell-Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz, 2762/5524 MB (1024 MB allocatable), 4MCU
+
+Benchmark relevant options:
+===========================
+* --backend-devices-virtmulti=1
+* --backend-devices-virthost=1
+* --optimized-kernel-enable
+
+--------------------------------------
+* Hash-Mode 1420 (sha256($salt.$pass))
+--------------------------------------
+
+Speed.#01........: 41426.7 kH/s (95.37ms) @ Accel:1024 Loops:1024 Thr:1 Vec:8
+
+Started: Sat Nov 28 12:48:06 2026
+Stopped: Sat Nov 28 12:48:51 2026

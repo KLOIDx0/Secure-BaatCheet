@@ -1,0 +1,4 @@
+python3 -c "import hashlib,time,secrets; s=secrets.token_bytes(16); t=time.time(); hashlib.pbkdf2_hmac('sha256', b'pw', s, 600000); d=time.time()-t; print('seconds per guess:', round(d,3)); print('guesses per second (one core):', round(1/d,2))"
+seconds per guess: 0.271
+guesses per second (one core): 3.69
+
