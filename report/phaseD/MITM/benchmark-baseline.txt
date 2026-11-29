@@ -1,0 +1,1 @@
+Speed.#1.........: 26054.4 kH/s (39.65ms) @ Accel:256 Loops:1024 Thr:1 Vec:8
